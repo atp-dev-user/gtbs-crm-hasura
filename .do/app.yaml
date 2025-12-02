@@ -1,0 +1,19 @@
+name: gtbs-crm-hasura
+services:
+  - name: graphql-engine
+    dockerfile_path: Dockerfile
+    source_dir: /
+    http_port: 8080
+    instance_size_slug: basic-xxs
+    instance_count: 1
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        type: SECRET
+      - key: HASURA_GRAPHQL_ADMIN_SECRET
+        scope: RUN_TIME
+        type: SECRET
+      - key: HASURA_GRAPHQL_ENABLE_CONSOLE
+        scope: RUN_TIME
+        value: "true"
+
